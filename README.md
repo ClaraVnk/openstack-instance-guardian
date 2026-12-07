@@ -58,7 +58,7 @@ Monitors multiple OpenStack instances across different Infomaniak datacenters/re
    CHECK_INTERVAL=60
 
    # OpenStack credentials
-   OS_AUTH_URL=https://pubcloud.infomaniak.com/identity/v3
+   OS_AUTH_URL=https://api.pub1.infomaniak.cloud/identity/v3
    OS_PROJECT_ID=...
    OS_PROJECT_NAME=...
    OS_USERNAME=...
@@ -198,8 +198,8 @@ The repository includes a GitHub Actions workflow (`.github/workflows/docker-bui
 # Latest version
 docker pull ghcr.io/claravnk/openstack-instance-guardian:latest
 
-# Specific version
-docker pull ghcr.io/claravnk/openstack-instance-guardian:v2.0.0
+# Pin a specific build (published tags: latest, main, main-<short-sha>)
+docker pull ghcr.io/claravnk/openstack-instance-guardian:main-48d31de
 ```
 
 ### Building Locally
@@ -284,7 +284,7 @@ Common issues:
 
 ### Cannot connect to OpenStack
 1. Verify credentials in `.env`
-2. Test network: `docker exec openstack-guardian ping -c 3 pubcloud.infomaniak.com`
+2. Test network: `docker exec openstack-guardian ping -c 3 api.pub1.infomaniak.cloud`
 3. Check OpenStack API accessibility
 
 ### Logs not persisting
